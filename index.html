@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Vitória</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
+
+        :root {
+            --rosa-principal: #f7ced7;
+            --rosa-escuro: #e0a5b1;
+            --bg-dark: #121212;
+            --gold: #d4af37;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        #tela-entrada {
+            text-align: center;
+            transition: all 0.8s ease;
+        }
+
+        .btn-entrar {
+            padding: 18px 50px;
+            font-size: 22px;
+            background: transparent;
+            color: var(--rosa-principal);
+            border: 1px solid var(--rosa-principal);
+            border-radius: 5px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            transition: all 0.4s;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 0 15px rgba(247, 206, 215, 0.1);
+        }
+
+        .btn-entrar:hover {
+            background: var(--rosa-principal);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px var(--rosa-principal);
+        }
+
+        #wrapper-envelope {
+            display: none;
+            perspective: 1000px;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope {
+            position: relative;
+            width: 350px;
+            height: 230px;
+            background: var(--rosa-escuro);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            cursor: pointer;
+        }
+
+        .aba {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 130px solid var(--rosa-principal);
+            transform-origin: top;
+            transition: transform 0.6s 0.4s ease, z-index 0.1s 0.6s;
+            z-index: 4;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 175px solid rgba(255,255,255,0.1);
+            border-right: 175px solid rgba(255,255,255,0.1);
+            border-bottom: 115px solid rgba(255,255,255,0.05);
+            z-index: 3;
+        }
+
+        .carta {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 320px;
+            height: 200px;
+            background: #fff;
+            border-radius: 5px;
+            padding: 25px;
+            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.8s 0.1s ease, height 0.6s 0.4s ease;
+            z-index: 2;
+            text-align: center;
+            overflow-y: hidden;
+        }
+
+        .texto-carta {
+            font-family: 'Dancing Script', cursive;
+            font-size: 17px;
+            color: #444;
+            opacity: 0;
+            transition: opacity 0.5s 0.8s;
+            line-height: 1.3;
+        }
+
+        .code-footer {
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 10px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .aberto .aba {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .aberto .carta {
+            transform: translateY(-200px); /* Aumentado para o poema aparecer melhor */
+            height: 420px; /* Aumentado para caber o poema todo */
+            z-index: 5;
+            overflow-y: auto; /* Garante leitura em telas menores */
+        }
+
+        .aberto .texto-carta {
+            opacity: 1;
+        }
+
+        .selo {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            border-radius: 50%;
+            z-index: 5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .aberto .selo { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="tela-entrada">
+        <button class="btn-entrar" onclick="iniciar()">PARA: VITÓRIA</button>
+    </div>
+
+    <div id="wrapper-envelope">
+        <div class="envelope" id="meuEnvelope" onclick="toggleCarta()">
+            <div class="aba"></div>
+            <div class="selo">❤</div>
+            <div class="carta">
+                <div class="texto-carta">
+                    Dizer que você é linda é muito pouco,<br>
+                    é tentar explicar o infinito com uma frase só.<br>
+                    O sol tenta todo dia, mas não tem a sua luz,<br>
+                    perto do seu brilho, ele é sombra, ele é pó.<br><br>
+                    A lua pode ser o que for, mas não se compara<br>
+                    ao que eu vejo brilhar dentro dos seus olhos.<br>
+                    Sua alegria é um rastro que ninguém para,<br>
+                    você passa e o mundo esquece os entulhos.<br><br>
+                    Desta vez, quando eu falo Vitória,<br>
+                    não estou falando de ganhar nada, não.<br>
+                    Estou falando de perfeição, de trajetória,<br>
+                    do que acontece quando você domina o chão.<br><br>
+                    Eu nem consigo colocar em palavras, a voz trava,<br>
+                    por isso eu fiz esse poema pra tentar te dizer:<br>
+                    O universo tentou ser perfeito enquanto criava,<br>
+                    mas ele só conseguiu o que queria quando fez você.
+                    
+                    <div class="code-footer">
+                        // await dinner_request(vitoria);<br>
+                        // clique para fechar
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function iniciar() {
+            const tela = document.getElementById('tela-entrada');
+            tela.style.opacity = '0';
+            tela.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                tela.style.display = 'none';
+                const envelope = document.getElementById('wrapper-envelope');
+                envelope.style.display = 'block';
+            }, 800);
+        }
+
+        function toggleCarta() {
+            document.getElementById('meuEnvelope').classList.toggle('aberto');
+        }
+    </script>
+</body>
+</html>
